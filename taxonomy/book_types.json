@@ -1,0 +1,149 @@
+{
+  "TEXTBOOK": {
+    "name": "教材/教辅",
+    "signals": [
+      "学习目标",
+      "知识点",
+      "习题",
+      "答案",
+      "解析",
+      "本章小结",
+      "教学活动",
+      "案例分析"
+    ],
+    "extension_package": "textbook"
+  },
+  "MEDICAL": {
+    "name": "医学类",
+    "signals": [
+      "疾病",
+      "症状",
+      "解剖",
+      "病理",
+      "诊断",
+      "治疗",
+      "药物",
+      "CT",
+      "MRI",
+      "HE染色"
+    ],
+    "extension_package": "medical"
+  },
+  "GENEALOGY_LOCAL_GAZETTEER": {
+    "name": "家谱/地方志",
+    "signals": [
+      "宗族",
+      "世系",
+      "始祖",
+      "迁徙",
+      "祠堂",
+      "族谱",
+      "方志",
+      "墓葬",
+      "堂号"
+    ],
+    "extension_package": "genealogy_local_gazetteer"
+  },
+  "ART": {
+    "name": "艺术/美术",
+    "signals": [
+      "艺术家",
+      "作品",
+      "画派",
+      "流派",
+      "技法",
+      "构图",
+      "色彩",
+      "材料",
+      "收藏"
+    ],
+    "extension_package": "art"
+  },
+  "LAW_POLICY": {
+    "name": "法律/政策",
+    "signals": [
+      "法律",
+      "法规",
+      "条例",
+      "政策",
+      "法条",
+      "案例",
+      "裁判",
+      "适用"
+    ],
+    "extension_package": "law_policy"
+  },
+  "TECH_ENGINEERING": {
+    "name": "科技/工程",
+    "signals": [
+      "算法",
+      "模型",
+      "公式",
+      "系统",
+      "实验",
+      "指标",
+      "流程",
+      "架构",
+      "工程"
+    ],
+    "extension_package": "tech_engineering"
+  },
+  "CHILDREN_SCIENCE": {
+    "name": "少儿科普",
+    "signals": [
+      "小朋友",
+      "为什么",
+      "你知道吗",
+      "探索",
+      "趣味",
+      "科普",
+      "插图"
+    ],
+    "extension_package": "children_science"
+  },
+  "REFERENCE_DICTIONARY": {
+    "name": "工具书/辞典",
+    "signals": [
+      "词条",
+      "释义",
+      "索引",
+      "条目",
+      "检索",
+      "辞典",
+      "百科"
+    ],
+    "extension_package": "reference_dictionary"
+  },
+  "SOCIAL_SCIENCE_HISTORY": {
+    "name": "社科/历史",
+    "signals": [
+      "历史",
+      "社会",
+      "制度",
+      "事件",
+      "人物",
+      "思想",
+      "史料",
+      "观点"
+    ],
+    "extension_package": "social_science_history"
+  },
+  "LITERATURE": {
+    "name": "文学作品",
+    "signals": [
+      "小说",
+      "诗歌",
+      "散文",
+      "角色",
+      "情节",
+      "叙事",
+      "文学"
+    ],
+    "extension_package": "literature"
+  },
+  "GENERAL": {
+    "name": "普通图书",
+    "signals": [],
+    "extension_package": null
+  }
+}

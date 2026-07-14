@@ -1,0 +1,209 @@
+{
+  "schema_version": "book_preannotation_schema_v1.0",
+  "book_type": {
+    "primary_type": "TEXTBOOK",
+    "secondary_types": [
+      "TECH_ENGINEERING"
+    ],
+    "confidence": 0.88,
+    "evidence": [
+      "目录包含“学习目标”“本章小结”“习题”",
+      "正文包含“知识点”“算法”“模型”等词"
+    ],
+    "loaded_extension_packages": [
+      "textbook",
+      "tech_engineering"
+    ],
+    "review_status": "pending"
+  },
+  "work": {
+    "work_id": "work_000001",
+    "title": "人工智能基础",
+    "subtitle": "数字教材示例",
+    "language": "zh-CN",
+    "authors": [
+      "张三"
+    ],
+    "editors": [
+      "李四"
+    ],
+    "translators": [],
+    "subject_category": [
+      "教育",
+      "人工智能"
+    ],
+    "genre": [
+      "教材"
+    ],
+    "keywords": [
+      "人工智能",
+      "机器学习"
+    ],
+    "rights_info": null,
+    "training_permission": "pending",
+    "knowledge_base_permission": "pending"
+  },
+  "instance": {
+    "instance_id": "instance_000001",
+    "work_id": "work_000001",
+    "publisher": "某某出版社",
+    "publication_place": null,
+    "publication_date": "2026-01",
+    "edition": "第1版",
+    "printing": null,
+    "isbn": "978-7-XXXX-XXXX-X",
+    "cip": null,
+    "price": null
+  },
+  "digital_file": {
+    "file_id": "file_000001",
+    "instance_id": "instance_000001",
+    "file_type": "OCR_TEXT",
+    "file_name": "full_text.txt",
+    "page_count": 2,
+    "ocr_engine": null,
+    "ocr_confidence": null,
+    "source_path": "book_input/full_text.txt"
+  },
+  "pages": [],
+  "content_structure": [
+    {
+      "node_id": "chapter_001",
+      "node_type": "CHAPTER",
+      "title": "第一章 人工智能基础",
+      "parent_id": "work_000001",
+      "level": 1,
+      "start_page": null,
+      "end_page": null,
+      "summary": "介绍人工智能的基本概念。",
+      "keywords": [
+        "人工智能"
+      ]
+    }
+  ],
+  "entities": [
+    {
+      "annotation_id": "ann_entity_000001",
+      "entity_id": "entity_000001",
+      "entity_type": "CONCEPT",
+      "mention_text": "人工智能",
+      "canonical_name": "人工智能",
+      "normalized_value": "Artificial Intelligence",
+      "external_id": null,
+      "source_work_id": "work_000001",
+      "source_instance_id": "instance_000001",
+      "source_file_id": "file_000001",
+      "source_page_id": null,
+      "source_chapter_id": "chapter_001",
+      "source_paragraph_id": null,
+      "start_offset": null,
+      "end_offset": null,
+      "bbox": null,
+      "evidence_text": "人工智能是研究如何使机器具备智能行为的学科",
+      "annotation_source": "LLM_PREANNOTATION",
+      "confidence": 0.91,
+      "risk_level": "low",
+      "review_status": "auto_accepted",
+      "category": "概念",
+      "aliases": ["AI", "机器智能"],
+      "original_excerpt": "人工智能（Artificial Intelligence）是研究如何使机器具备智能行为的学科，本章先给出其形式化定义。",
+      "field_confidence": {"name": 0.95, "type": 0.9, "page": 0.85, "alias": 0.7},
+      "source_section_id": "ch01_sec01",
+      "frequency": 12
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "rel_000001",
+      "subject_entity_id": "chapter_001",
+      "predicate": "defines",
+      "object_entity_id": "entity_000001",
+      "subject_mention_text": "第一章 人工智能基础",
+      "object_mention_text": "人工智能",
+      "evidence_text": "人工智能是研究如何使机器具备智能行为的学科",
+      "source_page_id": null,
+      "source_paragraph_id": null,
+      "direction_confirmed": false,
+      "annotation_source": "LLM_PREANNOTATION",
+      "confidence": 0.86,
+      "risk_level": "medium",
+      "review_status": "pending",
+      "review_note": "定义关系需人工快速确认"
+    }
+  ],
+  "figures_tables": [],
+  "events": [
+    {
+      "event_id": "evt_0001",
+      "event_name": "建置归属变更·雍正八年",
+      "event_category": "行政隶属",
+      "occurrence_time": "清雍正八年（1730）",
+      "time_normalized": "1730",
+      "preceding_state": "未明确归属",
+      "resulting_state": "属永安里",
+      "main_entity_id": "loc_000001",
+      "key_persons": [],
+      "key_organizations": ["org_000001"],
+      "original_excerpt": "清雍正八年（1730），属永安里。",
+      "source_section_id": "ch02_sec01",
+      "source_page_id": "pg_045",
+      "confidence": 0.95,
+      "review_status": "auto_accepted"
+    }
+  ],
+  "alias_mapping": [
+    {
+      "entity_id": "loc_000001",
+      "canonical_name": "张家村",
+      "alias": "张家村域",
+      "alias_type": "别称",
+      "source_page_id": "pg_012"
+    }
+  ],
+  "quantities": [
+    {
+      "quantity_id": "qty_0001",
+      "entity_id": null,
+      "metric_name": "户籍人口",
+      "value": 1234,
+      "unit": "人",
+      "scope": "全境5个自然村",
+      "time_point": "1957年底",
+      "trend": "为1957年的97.90%，人口下降",
+      "attribution": "三年经济困难时期",
+      "original_excerpt": "1961年全境户籍人口1207人，为1957年的97.90%，人口下降。",
+      "source_page_id": "pg_088",
+      "confidence": 0.9
+    }
+  ],
+  "quality_control": {
+    "auto_accept_threshold": 0.9,
+    "manual_review_threshold": 0.75,
+    "candidate_only_threshold": 0.5,
+    "expert_review_required_types": [
+      "DIAGNOSIS",
+      "TREATMENT",
+      "PATHOLOGY_FEATURE",
+      "LAW_REGULATION",
+      "FAMILY_RELATION"
+    ],
+    "sampling_rate": 0.1
+  },
+  "review_queue": [
+    {
+      "item_id": "rel_000001",
+      "item_type": "relation",
+      "source_page_id": null,
+      "source_chapter_id": "chapter_001",
+      "label_or_relation": "defines",
+      "mention_or_subject": "第一章 人工智能基础",
+      "predicate": "defines",
+      "object": "人工智能",
+      "evidence_text": "人工智能是研究如何使机器具备智能行为的学科",
+      "confidence": 0.86,
+      "risk_level": "medium",
+      "review_reason": "medium_risk_relation",
+      "reviewer_role": "标注员/编辑"
+    }
+  ]
+}

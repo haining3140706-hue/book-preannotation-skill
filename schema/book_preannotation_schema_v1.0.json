@@ -1,0 +1,998 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "book_preannotation_schema_v1.0",
+  "title": "Book Content AI Pre-annotation Schema V1.0",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "book_type",
+    "work",
+    "instance",
+    "digital_file",
+    "pages",
+    "content_structure",
+    "entities",
+    "relations",
+    "quality_control",
+    "review_queue"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "book_preannotation_schema_v1.0"
+    },
+    "book_type": {
+      "type": "object",
+      "required": [
+        "primary_type",
+        "confidence",
+        "evidence",
+        "loaded_extension_packages",
+        "review_status"
+      ],
+      "properties": {
+        "primary_type": {
+          "type": "string"
+        },
+        "secondary_types": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "loaded_extension_packages": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "review_status": {
+          "type": "string",
+          "enum": [
+            "auto_accepted",
+            "pending",
+            "needs_human_review",
+            "confirmed",
+            "rejected"
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "work": {
+      "type": "object",
+      "required": [
+        "work_id",
+        "title"
+      ],
+      "properties": {
+        "work_id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "language": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "authors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "editors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "translators": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "subject_category": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "genre": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "keywords": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "rights_info": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "training_permission": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "knowledge_base_permission": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "instance": {
+      "type": "object",
+      "required": [
+        "instance_id",
+        "work_id"
+      ],
+      "properties": {
+        "instance_id": {
+          "type": "string"
+        },
+        "work_id": {
+          "type": "string"
+        },
+        "publisher": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "publication_place": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "publication_date": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "edition": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "printing": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "isbn": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "cip": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "price": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "digital_file": {
+      "type": "object",
+      "required": [
+        "file_id",
+        "instance_id",
+        "file_type"
+      ],
+      "properties": {
+        "file_id": {
+          "type": "string"
+        },
+        "instance_id": {
+          "type": "string"
+        },
+        "file_type": {
+          "type": "string"
+        },
+        "file_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "page_count": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "ocr_engine": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ocr_confidence": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "source_path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "pages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "page_id",
+          "file_id",
+          "page_no_physical"
+        ],
+        "properties": {
+          "page_id": {
+            "type": "string"
+          },
+          "file_id": {
+            "type": "string"
+          },
+          "page_no_physical": {
+            "type": "integer"
+          },
+          "page_no_logical": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "page_type": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "width": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "height": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "quality_score": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "regions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "region_id",
+                "region_type"
+              ],
+              "properties": {
+                "region_id": {
+                  "type": "string"
+                },
+                "region_type": {
+                  "type": "string"
+                },
+                "bbox": {
+                  "type": [
+                    "array",
+                    "null"
+                  ],
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "text": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "reading_order": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "ocr_confidence": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "additionalProperties": true
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "content_structure": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "node_id",
+          "node_type"
+        ],
+        "properties": {
+          "node_id": {
+            "type": "string"
+          },
+          "node_type": {
+            "type": "string"
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "parent_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "level": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "start_page": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "end_page": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "text": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "summary": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "keywords": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "entities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "annotation_id",
+          "entity_id",
+          "entity_type",
+          "mention_text",
+          "confidence",
+          "review_status"
+        ],
+        "properties": {
+          "annotation_id": {
+            "type": "string"
+          },
+          "entity_id": {
+            "type": "string"
+          },
+          "entity_type": {
+            "type": "string"
+          },
+          "mention_text": {
+            "type": "string"
+          },
+          "canonical_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "normalized_value": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "external_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_work_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_instance_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_file_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_page_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_chapter_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_paragraph_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "start_offset": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "end_offset": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "bbox": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "number"
+            }
+          },
+          "evidence_text": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "annotation_source": {
+            "type": "string"
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "risk_level": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "blocked"
+            ]
+          },
+          "review_status": {
+            "type": "string",
+            "enum": [
+              "auto_accepted",
+              "pending",
+              "needs_human_review",
+              "confirmed",
+              "rejected",
+              "modified"
+            ]
+          },
+          "category": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "领域/本体的二级归类，如 人物/著作器物/地点/概念/组织/时间/定量数据。用于分表导出与检索。"
+          },
+          "aliases": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "别名/异名/俗称，如 凤栖山=大山头、神山=岑山、魏家山=松树山=岗山。建议同时生成 alias_mapping。"
+          },
+          "original_excerpt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "原始文本摘录：从该实体出现处的原文截取的直接引用（含上下文窗口），须可被人工回溯核对。这是高质标注的强制项，evidence_text 不应仅写人工概括。"
+          },
+          "field_confidence": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "字段级置信度：将实体级 confidence 拆细到各抽取字段，如 {\"name\":0.95,\"type\":0.9,\"page\":0.85,\"alias\":0.7}。",
+            "additionalProperties": {
+              "type": "number"
+            }
+          },
+          "source_section_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "章节级来源定位，精确到节，格式建议 ch<NN>_sec<NN>，如 ch01_sec02。可与 source_page_id（pg_022）并存。"
+          },
+          "frequency": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "该实体在全书中被提及（出现）的段落/次数，用于高频实体索引。"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "relation_id",
+          "subject_entity_id",
+          "predicate",
+          "object_entity_id",
+          "confidence",
+          "review_status"
+        ],
+        "properties": {
+          "relation_id": {
+            "type": "string"
+          },
+          "subject_entity_id": {
+            "type": "string"
+          },
+          "predicate": {
+            "type": "string"
+          },
+          "object_entity_id": {
+            "type": "string"
+          },
+          "subject_mention_text": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "object_mention_text": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "evidence_text": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_page_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_paragraph_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "direction_confirmed": {
+            "type": "boolean"
+          },
+          "annotation_source": {
+            "type": "string"
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "risk_level": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "blocked"
+            ]
+          },
+          "review_status": {
+            "type": "string",
+            "enum": [
+              "auto_accepted",
+              "pending",
+              "needs_human_review",
+              "confirmed",
+              "rejected",
+              "modified"
+            ]
+          },
+          "review_note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "original_excerpt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "原始文本摘录：关系成立处原文直接引用，须可回溯。强制项。"
+          },
+          "field_confidence": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "字段级置信度：如 {\"subject\":0.9,\"predicate\":0.85,\"object\":0.9,\"evidence\":0.8}。",
+            "additionalProperties": {
+              "type": "number"
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "figures_tables": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    "events": {
+      "type": "array",
+      "description": "时序事件表（事件驱动标注）。适用于方志/村志/史书/大事记类文献，用 preceding_state→resulting_state 表达因果与时序链。",
+      "items": {
+        "type": "object",
+        "required": [
+          "event_id",
+          "event_name",
+          "event_category",
+          "occurrence_time"
+        ],
+        "properties": {
+          "event_id": {
+            "type": "string"
+          },
+          "event_name": {
+            "type": "string"
+          },
+          "event_category": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "occurrence_time": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "发生时间，可为精确年份(1730)、朝代年号(清雍正八年)、区间(1017-1021)或相对表述。"
+          },
+          "time_normalized": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "归一化后的公历年份/区间，如 1730、1017-1021。"
+          },
+          "preceding_state": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "前序状态，如 境内无人定居。"
+          },
+          "resulting_state": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "结果状态，如 商业生产兴盛。"
+          },
+          "main_entity_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "key_persons": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "key_organizations": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "original_excerpt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_chapter_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_page_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "review_status": {
+            "type": "string",
+            "enum": [
+              "auto_accepted",
+              "pending",
+              "needs_human_review",
+              "confirmed",
+              "rejected",
+              "modified"
+            ]
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "alias_mapping": {
+      "type": "array",
+      "description": "别名/同义词映射表。每个实体可有多别名，建表便于消歧与跨书合并。",
+      "items": {
+        "type": "object",
+        "required": [
+          "canonical_name",
+          "alias"
+        ],
+        "properties": {
+          "entity_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "canonical_name": {
+            "type": "string"
+          },
+          "alias": {
+            "type": "string"
+          },
+          "alias_type": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "别名类型：俗称/古名/异译/简称/别称。"
+          },
+          "source_page_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "quantities": {
+      "type": "array",
+      "description": "定量数据抽取。凡原文出现 数值+单位/比例/年份序列 的，结构化保留，而非仅当概念实体。",
+      "items": {
+        "type": "object",
+        "required": [
+          "quantity_id",
+          "value",
+          "unit"
+        ],
+        "properties": {
+          "quantity_id": {
+            "type": "string"
+          },
+          "entity_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "metric_name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "指标名，如 户籍人口、总面积、海拔、户数。"
+          },
+          "value": {
+            "type": [
+              "number",
+              "string"
+            ]
+          },
+          "unit": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "scope": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "统计口径/范围，如 全境5个自然村、单村、全书。"
+          },
+          "time_point": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "trend": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "变动趋势，如 为1957年的97.90%，人口下降。"
+          },
+          "attribution": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "制度/事件归因，如 三年经济困难时期。"
+          },
+          "original_excerpt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_page_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "quality_control": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "review_queue": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

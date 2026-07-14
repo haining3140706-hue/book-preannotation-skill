@@ -1,0 +1,20 @@
+{
+  "title": "人工智能基础",
+  "subtitle": "数字教材示例",
+  "author": [
+    "张三"
+  ],
+  "editor": [
+    "李四"
+  ],
+  "publisher": "某某出版社",
+  "isbn": "978-7-XXXX-XXXX-X",
+  "publication_date": "2026-01",
+  "edition": "第1版",
+  "file_type": "OCR_TEXT",
+  "language": "zh-CN",
+  "page_count": 2,
+  "source_files": [
+    "full_text.txt"
+  ]
+}
