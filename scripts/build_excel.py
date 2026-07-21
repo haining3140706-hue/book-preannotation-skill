@@ -20,8 +20,9 @@ Step 3: Excel/CSV 生成脚本（通用）
      建议：try/except 两个路径都试
   2. CSV 用 utf-8-sig 编码（带 BOM），否则 Excel 打开中文乱码
   3. Sheet 名不能含 : / ? * [ ] 且 <= 31 字符，需清洗
-  4. 首行冻结 ws.freeze_panes = "A1"
+  4. 首行冻结 ws.freeze_panes = "A2"（冻结第1行，注意不是 "A1"——"A1" 不冻结任何行）
   5. 列宽自适应：遍历前 200 行取最大长度
+  6. 事件分类 sheet 应按数据中实际出现的 event_category 动态生成，不要硬编码分类列表
 """
 import os, sys, json, csv, re
 from collections import Counter
@@ -83,7 +84,7 @@ def add_sheet(wb, name, headers, items, keys):
     ws.append([clean(h) for h in headers])
     for it in items:
         ws.append(row_from(it, keys))
-    ws.freeze_panes = "A1"
+    ws.freeze_panes = "A2"  # 冻结首行（A2 = 从第2行开始可滚动，第1行固定）
     for col_idx in range(1, len(headers)+1):
         max_len = len(str(headers[col_idx-1]))
         for row in ws.iter_rows(min_col=col_idx, max_col=col_idx, min_row=2, max_row=min(ws.max_row, 200)):
@@ -138,7 +139,9 @@ def build(json_path, out_dir):
         add_sheet(wb, cn, ENTITY_HEADERS, [e for e in entities if e["entity_type"]==etype], ENTITY_KEYS)
     add_sheet(wb, "关系", RELATION_HEADERS, relations, RELATION_KEYS)
     add_sheet(wb, "事件", EVENT_HEADERS, events, EVENT_KEYS)
-    for cat in ["政治军事","文化出版","对外交流","制度科举","其他"]:
+    # 事件分类子表：按数据中实际出现的 event_category 动态生成（不硬编码分类列表）
+    event_categories = sorted(set(e.get("event_category") for e in events if e.get("event_category")))
+    for cat in event_categories:
         add_sheet(wb, cat, EVENT_HEADERS, [e for e in events if e.get("event_category")==cat], EVENT_KEYS)
     add_sheet(wb, "别名映射", ALIAS_HEADERS, aliases, ALIAS_KEYS)
     add_sheet(wb, "定量数据", QUANT_HEADERS, quantities, QUANT_KEYS)

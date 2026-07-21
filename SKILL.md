@@ -526,6 +526,50 @@ mention_or_subject,predicate,object,evidence_text,confidence,risk_level,review_r
 
 ---
 
+## 已知限制与校验说明
+
+### 1. 置信度是规则启发式分数，非模型概率
+
+本工具链的 `confidence` 字段是基于规则的启发式分数：字典命中（0.85-0.92）、正则命中（0.90）、《》书名（0.92），按实体类型赋默认值。**它不是经过校准的模型概率**，不适合直接解释为"正确率"。它适合用于：
+
+- 人工复核排序（优先看低分项）
+- 自动入库阈值过滤（>=0.90 自动入库）
+- 字段级风险定位（`field_confidence` 拆细到 name/type/page/alias）
+
+如需校准概率，需接入 NER 模型的置信度输出或人工标注金标准做评估。
+
+### 2. Schema 校验 ≠ 语义质量合格
+
+`book_preannotation_schema_v1.0.json` 中 `original_excerpt` 是**可选字段**（schema 允许为空），未列入实体和关系的 `required`。因此 **SCHEMA PASS 只证明 JSON 结构合法**，不证明证据链完整。
+
+`validate.py` 提供两级校验：
+- **Level 1 Schema 校验**：结构合法性
+- **Level 2 语义质量校验**：检查 `original_excerpt` 覆盖率、来源定位完整性、置信度与复核状态一致性、事件分类覆盖、别名映射完整性、复核队列覆盖
+
+只有 Level 1 + Level 2 同时 PASS 才接近规范要求，但高风险标注仍需人工复核。
+
+### 3. 多模态仍主要是设计接口
+
+本工具链基于 PDF 文本提取（pdfplumber），**没有真正的图片识别、表格结构恢复或医学影像理解实现**。图表标注（`figures_tables`）的能力边界：
+
+- ✅ 能做：基于图题、图注、正文引用的 OCR 文本生成候选标注
+- ❌ 不能做：图片视觉内容识别、表格单元格结构恢复、医学影像病理特征提取
+- 当只有 OCR 文本时，图表 `review_status` 必须设为 `pending`
+
+如需多模态能力，需接入：
+- 图片识别模型（如 CLIP/ViT）做图注生成与实体关联
+- 表格结构恢复模型（如 TableTransformer）做单元格抽取
+- 医学/艺术领域专用模型做专业标注
+
+### 4. 图书类型分类器基于关键词信号
+
+`annotate.py` 中的 `classify_book_type()` 读取 `taxonomy/book_types.json`，基于关键词信号命中数自动判断图书类型。这是一个简单的规则分类器，不是机器学习模型。对于：
+
+- 领域特征明显的图书（教材、医学、法律）→ 分类准确
+- 跨领域或边缘类型 → 可能误判，`review_status` 会设为 `needs_human_review`
+
+---
+
 ## 最小可用输出结构
 
 ```json
